@@ -1,0 +1,38 @@
+<div class="encabezado">
+  <h2>Historial de Movimientos</h2>
+  <a *ngIf="authService.estaAutenticado()" class="btn" routerLink="/movimientos/nuevo">
+    + Registrar Movimiento
+  </a>
+</div>
+
+<p *ngIf="cargando">Cargando movimientos...</p>
+<p class="error" *ngIf="errorMensaje">{{ errorMensaje }}</p>
+
+<table class="tabla" *ngIf="!cargando">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Tipo</th>
+      <th>Producto</th>
+      <th>Cantidad</th>
+      <th>Motivo</th>
+      <th>Fecha</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let mov of movimientos">
+      <td>{{ mov.id }}</td>
+      <td>
+        <span [class.badge-entrada]="mov.tipo === 'ENTRADA'" [class.badge-salida]="mov.tipo === 'SALIDA'">
+          {{ mov.tipo }}
+        </span>
+      </td>
+      <td>{{ mov.producto?.nombre || 'Producto #' + mov.productoId }}</td>
+      <td>{{ mov.cantidad }}</td>
+      <td>{{ mov.motivo || '—' }}</td>
+      <td>{{ mov.fecha | date:'medium' }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="!cargando && movimientos.length === 0">No hay movimientos registrados todavía.</p>
